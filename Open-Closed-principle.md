@@ -3,24 +3,14 @@
 | `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
 | ---------- |
 | [`What is Open Closed Principle ?`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#what-is-open-closed-principle-) |
+| [`Code`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#code) |
 | [`Structure`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#structure) |
 | [`How open/closed principle is used here`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#how-openclosed-principle-is-used-here) |
-| [`Code`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#code) |
-| [`How the open-closed principle is used here`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#how-the-open-closed-principle-is-used-here) |
 
 </div>
 
 ## `What is Open Closed Principle ?`
 A class must be open for extension and closed for modification
-
-## `Structure`
-* We define the `Payment` interface.
-* We have `CreditCard` and `DebitCard` implementations for the `Payment` specific for that type.
-* We have a Payment processor class that handles the payment and initiates it by redirecting it to appropriate implementations.
-
-## `How open/closed principle is used here`
-* Suppose you need to add a new payment method. In that case, you can create a new class that implements the `Payment` interface without modifying the existing code for the `PaymentProcessor` or any other payment method classes. 
-* This adheres to the Open/Closed Principle, allowing the system to be easily extended with new functionality (new payment methods) without modifying existing code.
 
 ## `Code`
 **Payment.kt**
@@ -95,6 +85,11 @@ class PaymentProcessor {
     }
 ```
 
-## `How the open-closed principle is used here`
-* Notice when you want to add a new payment method, We can just extend the interface with a new implementation.
-* Also when we added the new implementation, We did not modify the `PaymentProcessor` class.
+## `Structure`
+* We define the `Payment` interface.
+* We have `CreditCard` and `DebitCard` implementations for the `Payment` specific for that type.
+* We have a Payment processor class that handles the payment and initiates it by redirecting it to appropriate implementations.
+
+## `How open/closed principle is used here`
+* Suppose you need to add a new payment method. In that case, you can create a new class that implements the `Payment` interface without modifying the existing code for the `PaymentProcessor` or any other payment method classes. 
+* This adheres to the Open/Closed Principle, allowing the system to be easily extended with new functionality (new payment methods) without modifying existing code.
