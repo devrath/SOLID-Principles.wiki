@@ -2,11 +2,11 @@
 
 | `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
 | ---------- |
-| [`What is Open Closed Principle ?`]() |
-| [`Structure`]() |
-| [`How open/closed principle is used here`]() |
-| [`Code`]() |
-| [`How the open-closed principle is used here`]() |
+| [`What is Open Closed Principle ?`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#what-is-open-closed-principle-) |
+| [`Structure`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#structure) |
+| [`How open/closed principle is used here`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#how-openclosed-principle-is-used-here) |
+| [`Code`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#code) |
+| [`How the open-closed principle is used here`](https://github.com/devrath/SOLID-Principles/wiki/Open-Closed-principle#how-the-open-closed-principle-is-used-here) |
 
 </div>
 
