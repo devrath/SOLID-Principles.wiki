@@ -1,3 +1,21 @@
+<div align="center">
+
+![Open_Closed_Principle (1)](https://github.com/devrath/SOLID-Principles/assets/1456191/363def42-1b85-4a73-be39-5948f86dab91)
+
+</div>
+
+<div align="center">
+
+| `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
+| ---------- |
+| [`What is Open Closed Principle ?`]() |
+| [`Structure`]() |
+| [`How open/closed principle is used here`]() |
+| [`Code`]() |
+| [`How the open-closed principle is used here`]() |
+
+</div>
+
 ## `What is Open Closed Principle ?`
 A class must be open for extension and closed for modification
 
