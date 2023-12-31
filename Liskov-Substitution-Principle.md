@@ -1,3 +1,13 @@
+<div align="center">
+
+| `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
+| ---------- |
+| [`What is Liskov Substitution Principle?`]() |
+| [`Code`]() |
+| [`How Liskov substitution principle is used here`]() |
+
+</div>
+
 ## `What is Liskov Substitution Principle?`
 This principle states that When we are extending the class the `parent` class functionality must be able to be substituted with the child class without modifying the functionality of the parent.
 
@@ -41,4 +51,4 @@ class Ostrich(private val name : String) : Bird(name) {
 ## `How Liskov substitution principle is used here`
 * Here notice How we extend the `Bird` class 
 * Then override the `move` function and write a different implementation for `Sparrow` and `Ostrich`
-* We `overrode` the `move` function and gave a different implementation but we parent functionality wasn't affected.
+* We `overrode` the `move` function and gave a different implementation but our parent functionality wasn't affected.
