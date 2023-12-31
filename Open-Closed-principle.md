@@ -1,51 +1,58 @@
-The Open/Closed Principle (OCP) is one of the SOLID principles of object-oriented design, and it states that a class should be open for extension but closed for modification. In other words, you should be able to extend the behavior of a class without modifying its source code.
-
-Here's an example in Kotlin to illustrate the Open/Closed Principle:
+Certainly! Let's consider another example involving a hypothetical scenario of processing payments. We'll focus on a `PaymentProcessor` class that follows the Open/Closed Principle.
 
 ```kotlin
-// Shape interface representing a geometric shape
-interface Shape {
-    fun area(): Double
+// Payment interface representing a payment method
+interface Payment {
+    fun processPayment(amount: Double): String
 }
 
-// Rectangle class implementing the Shape interface
-class Rectangle(val width: Double, val height: Double) : Shape {
-    override fun area(): Double {
-        return width * height
+// CreditCardPayment class implementing the Payment interface
+class CreditCardPayment : Payment {
+    override fun processPayment(amount: Double): String {
+        // Logic to process credit card payment
+        return "Credit card payment processed for $amount"
     }
 }
 
-// Circle class implementing the Shape interface
-class Circle(val radius: Double) : Shape {
-    override fun area(): Double {
-        return Math.PI * radius * radius
+// PayPalPayment class implementing the Payment interface
+class PayPalPayment : Payment {
+    override fun processPayment(amount: Double): String {
+        // Logic to process PayPal payment
+        return "PayPal payment processed for $amount"
     }
 }
 
-// AreaCalculator class responsible for calculating the total area of shapes
-class AreaCalculator {
-    fun calculateTotalArea(shapes: List<Shape>): Double {
-        var totalArea = 0.0
-        for (shape in shapes) {
-            totalArea += shape.area()
+// PaymentProcessor class responsible for processing payments
+class PaymentProcessor {
+    private val paymentMethods: MutableList<Payment> = mutableListOf()
+
+    fun registerPaymentMethod(paymentMethod: Payment) {
+        paymentMethods.add(paymentMethod)
+    }
+
+    fun processPayments(amount: Double) {
+        for (paymentMethod in paymentMethods) {
+            val result = paymentMethod.processPayment(amount)
+            println(result)
         }
-        return totalArea
     }
 }
 
 fun main() {
-    val rectangle = Rectangle(5.0, 10.0)
-    val circle = Circle(7.0)
+    val creditCardPayment = CreditCardPayment()
+    val payPalPayment = PayPalPayment()
 
-    val shapes = listOf(rectangle, circle)
+    val paymentProcessor = PaymentProcessor()
 
-    val areaCalculator = AreaCalculator()
-    val totalArea = areaCalculator.calculateTotalArea(shapes)
+    // Register payment methods without modifying PaymentProcessor class
+    paymentProcessor.registerPaymentMethod(creditCardPayment)
+    paymentProcessor.registerPaymentMethod(payPalPayment)
 
-    println("Total area of shapes: $totalArea")
+    // Process payments without modifying PaymentProcessor class
+    paymentProcessor.processPayments(100.0)
 }
 ```
 
-In this example, the `Shape` interface represents a geometric shape, and the `Rectangle` and `Circle` classes implement this interface. The `AreaCalculator` class is responsible for calculating the total area of a list of shapes without modifying the existing code for each shape class.
+In this example, the `Payment` interface represents a payment method, and the `CreditCardPayment` and `PayPalPayment` classes implement this interface. The `PaymentProcessor` class is responsible for processing payments without knowing the specific details of each payment method.
 
-If you need to add a new shape, you can create a new class that implements the `Shape` interface without modifying the existing code for the `AreaCalculator` or any other shape classes. This adheres to the Open/Closed Principle by allowing the system to be easily extended with new functionality (new shapes) without modifying existing code.
+If you need to add a new payment method, you can create a new class that implements the `Payment` interface without modifying the existing code for the `PaymentProcessor` or any other payment method classes. This adheres to the Open/Closed Principle, allowing the system to be easily extended with new functionality (new payment methods) without modifying existing code.
