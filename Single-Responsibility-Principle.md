@@ -1,4 +1,4 @@
-Certainly! Let's consider an example related to user authentication:
+Let's consider an example related to user authentication:
 
 ```kotlin
 // Example without Single Responsibility Principle
