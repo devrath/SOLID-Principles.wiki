@@ -2,9 +2,9 @@
 
 | `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
 | ---------- |
-| [`What is Liskov Substitution Principle?`]() |
-| [`Code`]() |
-| [`How Liskov substitution principle is used here`]() |
+| [`What is Liskov Substitution Principle?`](https://github.com/devrath/SOLID-Principles/wiki/Liskov-Substitution-Principle#what-is-liskov-substitution-principle) |
+| [`Code`](https://github.com/devrath/SOLID-Principles/wiki/Liskov-Substitution-Principle#code) |
+| [`How Liskov substitution principle is used here`](https://github.com/devrath/SOLID-Principles/wiki/Liskov-Substitution-Principle#how-liskov-substitution-principle-is-used-here) |
 
 </div>
 
