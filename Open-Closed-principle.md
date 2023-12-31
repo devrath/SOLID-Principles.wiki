@@ -1,58 +1,81 @@
-Certainly! Let's consider another example involving a hypothetical scenario of processing payments. We'll focus on a `PaymentProcessor` class that follows the Open/Closed Principle.
+## `Structure`
+* We define the `Payment` interface.
+* We have `CreditCard` and `DebitCard` implementations for the `Payment` specific for that type.
+* We have a Payment processor class that handles the payment and initiates it by redirecting it to appropriate implementations.
 
+## `How open/closed principle is used here`
+* Suppose you need to add a new payment method. In that case, you can create a new class that implements the `Payment` interface without modifying the existing code for the `PaymentProcessor` or any other payment method classes. 
+* This adheres to the Open/Closed Principle, allowing the system to be easily extended with new functionality (new payment methods) without modifying existing code.
+
+## `Code`
+**Payment.kt**
 ```kotlin
-// Payment interface representing a payment method
 interface Payment {
-    fun processPayment(amount: Double): String
-}
-
-// CreditCardPayment class implementing the Payment interface
-class CreditCardPayment : Payment {
-    override fun processPayment(amount: Double): String {
-        // Logic to process credit card payment
-        return "Credit card payment processed for $amount"
-    }
-}
-
-// PayPalPayment class implementing the Payment interface
-class PayPalPayment : Payment {
-    override fun processPayment(amount: Double): String {
-        // Logic to process PayPal payment
-        return "PayPal payment processed for $amount"
-    }
-}
-
-// PaymentProcessor class responsible for processing payments
-class PaymentProcessor {
-    private val paymentMethods: MutableList<Payment> = mutableListOf()
-
-    fun registerPaymentMethod(paymentMethod: Payment) {
-        paymentMethods.add(paymentMethod)
-    }
-
-    fun processPayments(amount: Double) {
-        for (paymentMethod in paymentMethods) {
-            val result = paymentMethod.processPayment(amount)
-            println(result)
-        }
-    }
-}
-
-fun main() {
-    val creditCardPayment = CreditCardPayment()
-    val payPalPayment = PayPalPayment()
-
-    val paymentProcessor = PaymentProcessor()
-
-    // Register payment methods without modifying PaymentProcessor class
-    paymentProcessor.registerPaymentMethod(creditCardPayment)
-    paymentProcessor.registerPaymentMethod(payPalPayment)
-
-    // Process payments without modifying PaymentProcessor class
-    paymentProcessor.processPayments(100.0)
+    fun processPayment(int : Int) : String
 }
 ```
+**CreditCard.kt**
+```kotlin
+class CreditCard : Payment {
+    override fun processPayment(int: Int): String {
+        // Logic for processing the payment of credit card
+        return "Result of acknowledgement"
+    }
 
-In this example, the `Payment` interface represents a payment method, and the `CreditCardPayment` and `PayPalPayment` classes implement this interface. The `PaymentProcessor` class is responsible for processing payments without knowing the specific details of each payment method.
+}
+```
+**DebitCard.kt**
+```kotlin
+class DebitCard : Payment {
+    override fun processPayment(int: Int): String {
+        // Logic for processing the payment of debit card
+        return "Result of acknowledgement"
+    }
 
-If you need to add a new payment method, you can create a new class that implements the `Payment` interface without modifying the existing code for the `PaymentProcessor` or any other payment method classes. This adheres to the Open/Closed Principle, allowing the system to be easily extended with new functionality (new payment methods) without modifying existing code.
+}
+```
+**PaymentProcessor.kt**
+```kotlin
+class PaymentProcessor {
+
+    private val paymentMethods : MutableList<Payment> = arrayListOf()
+
+    /**
+     * Add a new payment method
+     */
+    fun addPaymentMethod(payment : Payment){
+        paymentMethods.add(payment)
+    }
+
+    /**
+     * Process the payment
+     */
+    fun processPayment(amount : Int){
+
+        for (payment in paymentMethods){
+            val result = payment.processPayment(amount);
+            println(result)
+        }
+
+    }
+
+}
+```
+**Demo**
+```kotlin
+   fun demo() {
+        // Amount to pay
+        val amountToPay = 100
+
+        // We shall assume that we are paying via credit card
+        val creditCardPayment = CreditCard()
+        // Payment processor is used to process the payments
+        val paymentProcessor = PaymentProcessor()
+
+        // Add the payment method
+        paymentProcessor.addPaymentMethod(creditCardPayment)
+        // Process the payment
+        paymentProcessor.processPayment(amountToPay)
+
+    }
+```
