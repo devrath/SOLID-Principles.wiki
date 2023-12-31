@@ -82,3 +82,7 @@ class PaymentProcessor {
 
     }
 ```
+
+## `How the open-closed principle is used here`
+* Notice when you want to add a new payment method, We can just extend the interface with a new implementation.
+* Also when we added the new implementation, We did not modify the `PaymentProcessor` class.
