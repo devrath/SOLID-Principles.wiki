@@ -1,3 +1,6 @@
+## `What is Open Closed Principle ?`
+A class must be open for extension and closed for modification
+
 ## `Structure`
 * We define the `Payment` interface.
 * We have `CreditCard` and `DebitCard` implementations for the `Payment` specific for that type.
