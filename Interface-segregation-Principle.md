@@ -2,14 +2,14 @@
 
 | `𝙲𝙾𝙽𝚃𝙴𝙽𝚃𝚂` |
 | ---------- |
-| [`What is Liskov Substitution Principle?`](https://github.com/devrath/SOLID-Principles/wiki/Interface-segregation-Principle#what-is-liskov-substitution-principle) |
+| [`What is Interface Segregation Principle?`](https://github.com/devrath/SOLID-Principles/wiki/Interface-segregation-Principle#what-is-liskov-substitution-principle) |
 | [`Code`](https://github.com/devrath/SOLID-Principles/wiki/Interface-segregation-Principle#code) |
 | [`How Interface segregation Principle is used here`](https://github.com/devrath/SOLID-Principles/wiki/Interface-segregation-Principle#how-interface-segregation-principle-is-used-here) |
 
 </div>
 
-## `What is Liskov Substitution Principle?`
-A class should not be forced to implement an interface that it does not use. Basically we should not have functionalities that we do not need.
+## `What is Interface Segregation Principle?`
+A class should not be forced to implement an interface that it does not use. Basically, we should not have functionalities that we do not need.
 
 ## `Code`
 **Tasks.kt**
